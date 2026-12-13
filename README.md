@@ -1,29 +1,66 @@
+<img src="shared/resources/ridge.svg" alt="Ridge mountain mark" width="72">
+
 # Ridge
 
-Ridge pairs a local-first Android fitness app with Garmin Connect IQ apps for the Forerunner 245 Music. Record a walk or run with a phone or watch, log strength training, and review progress on the phone. An optional watch face, activity menu and running data field are included.
+Record a walk or run on Android or a Garmin Forerunner 245 Music. Log strength sessions and review your progress on the phone, without a Ridge account.
 
-## Try it
+**Start with the [watch preview](#try-the-watch-without-a-watch).** It runs locally with simulated data. The Android and Connect IQ apps are available here as source. Build and sign them before installing on a device.
 
-Open [the preview](preview/index.html) locally in a browser to try the watch interface with simulated data. To bundle the preview into a standalone Ridge.html file, run `node tools/package.mjs`.
+[Android guide](android/README.md) · [Watch recording and sync](track/README.md) · [First walk checklist](docs/Ridge-start.md)
 
-For device testing, see the [Android build guide](android/README.md), [watch recorder and sync guide](track/README.md) and [first walk checklist](docs/Ridge-start.md). This repository contains source code. Build and sign your own binaries before installing.
+## Try the watch without a watch
+
+```bash
+git clone https://github.com/odnarb/ridge.git
+cd ridge
+```
+
+Open [preview/index.html](preview/index.html) **from the downloaded folder** in a browser. The preview needs neither an SDK nor a paired device.
+
+1. Choose **Watch face** and switch between **Morning walk** and **Goal reached**.
+2. Choose **Run screen** and compare **Steady run** with **Before GPS fix**.
+3. Switch to **Menu** and navigate with **UP**, **DOWN**, **START** and **BACK**.
+
+To share the preview as a single file, run `node tools/package.mjs` with Node.js 24. Open the resulting `Ridge.html` locally. It contains sample data and sends nothing to a watch.
+
+## Pick a setup
+
+| Setup | What you can do |
+| --- | --- |
+| Android phone | Record outdoor activities with phone GPS, log strength sessions and review activity history. |
+| Watch only | Use Ridge GPS to record a walk or run directly on the Forerunner 245 Music. |
+| Phone and watch | Prepare the activity on the phone, record on the watch and sync the saved summary back to Android. |
+
+**What if the phone disconnects?** The watch can save a session offline and retry the summary when the connection returns. Android checks for duplicates before acknowledging storage. The [sync guide](track/README.md) explains the handoff and how to test it with a short walk.
 
 ## Test and build
 
-Use Node.js 24 for the JavaScript tests. The Android build uses JDK 17 and Android SDK 36. Watch builds require Java, the Garmin Connect IQ SDK, the fr245m device profile and your own developer key. Set JAVA_HOME and configure the SDK through Garmin SDK Manager. Keep your key outside version control. The watch scripts accept -KeyPath or read .local/developer.der.
+Run the JavaScript checks with Node.js 24 from the repository root.
 
-Run these commands in PowerShell from the repository root.
-
-```powershell
+```sh
 node --test "tools/test-*.mjs"
-node tools/package.mjs
-.\tools\build-android.ps1
-.\tools\build-track.ps1
-.\tools\package-ridge.ps1
 ```
 
-The last command combines your Android and watch builds with the first walk guide in bin/Ridge-Test-Kit.zip. To build the optional watch face, menu and running field, run `.\tools\build.ps1`. The JavaScript checks use simulated signals. Verify physical pairing, sensors and recording on a device before relying on them.
+The checks use simulated signals. Use the [first walk checklist](docs/Ridge-start.md) to verify GPS, pairing and saved records on physical devices.
 
-## Data and permissions
+| Target | Build requirements |
+| --- | --- |
+| [Android](android/README.md) | JDK 17 and Android SDK platform 36. The app targets phones running Android 8.0 or newer with an up-to-date WebView. |
+| [Ridge GPS](track/README.md) | Java, Garmin Connect IQ SDK, the `fr245m` device profile and your own developer key. |
 
-The phone app keeps training logs in app storage. Outdoor recording uses location. Health Connect and Garmin pairing are optional. Review the Android guide for route retention and sync behavior. Keep activity exports, device backups and signing keys private.
+Set `JAVA_HOME` and configure the watch SDK through Garmin SDK Manager. Watch scripts accept `-KeyPath` or read `.local/developer.der`. Keep signing keys outside version control.
+
+Run the commands for your target in PowerShell from the repository root.
+
+```powershell
+.\tools\build-android.ps1
+.\tools\build-track.ps1
+```
+
+After both builds, run `.\tools\package-ridge.ps1` to bundle the apps and first walk guide into `bin/Ridge-Test-Kit.zip`. The optional watch face, menu and running data field use `.\tools\build.ps1`.
+
+## Data and feedback
+
+Ridge stores training history in private app storage. Clearing app data or uninstalling removes that history. Outdoor recording uses location. Health Connect and Garmin pairing are optional. Check the [Android guide](android/README.md) for route retention and recovery after an interruption.
+
+[Report an issue](https://github.com/odnarb/ridge/issues/new) with the device model, recording mode and steps to reproduce it. For a sync issue, mention when the connection dropped and what appeared after reconnecting. Leave out GPS tracks, personal health records, backups and signing keys.
