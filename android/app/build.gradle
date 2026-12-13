@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.ridge.fitness'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.ridge.fitness'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+        testInstrumentationRunner 'app.ridge.fitness.RidgeSmoke'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.garmin.connectiq:ciq-companion-app-sdk:2.4.0@aar'
+    // Garmin ships Kotlin code with no runtime dependency in its Maven POM.
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
+}

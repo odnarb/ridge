@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ridge • Forerunner 245 Music preview</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dial.js"></script>
+  <script defer src="menu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="studio" aria-label="Watch preview">
+      <div class="strap" aria-hidden="true"></div>
+      <div class="watch">
+        <div aria-hidden="true" class="pusher light"></div>
+        <button class="pusher up" type="button" data-key="0" aria-label="Watch UP"></button>
+        <button class="pusher down" type="button" data-key="1" aria-label="Watch DOWN"></button>
+        <button class="pusher start" type="button" data-key="2" aria-label="Watch START"></button>
+        <button class="pusher back" type="button" data-key="3" aria-label="Watch BACK"></button>
+        <div class="bezel">
+          <svg viewBox="0 0 360 360" aria-hidden="true">
+            <defs><path id="rim" d="M 180 180 m -146 0 a 146 146 0 1 1 292 0 a 146 146 0 1 1 -292 0"/></defs>
+            <text><textPath href="#rim" startOffset="8.5%">LIGHT</textPath></text>
+            <text><textPath href="#rim" startOffset="98.7%">UP</textPath></text>
+            <text><textPath href="#rim" startOffset="87.5%">DOWN</textPath></text>
+            <text class="start-label"><textPath href="#rim" startOffset="37.5%">START</textPath></text>
+            <text><textPath href="#rim" startOffset="58.7%">BACK</textPath></text>
+            <text x="180" y="337" class="brand" text-anchor="middle">GARMIN</text>
+            <path class="mark" d="M174 31L180 22L186 31H182L180 28L178 31Z"/>
+          </svg>
+          <canvas width="240" height="240" role="img" tabindex="-1" id="screen">Ridge preview</canvas>
+        </div>
+      </div>
+    </section>
+    <section class="controls">
+      <header>
+        <div class="title"><img src="../shared/resources/ridge.svg" width="44" height="44" alt=""><h1>Ridge</h1></div>
+        <p>Forerunner 245 Music <span>·</span> 240 × 240</p>
+      </header>
+      <form>
+        <fieldset class="switch modes">
+          <legend>Display</legend>
+          <label><input type="radio" name="mode" value="menu" checked>Menu</label>
+          <label><input type="radio" name="mode" value="face">Watch face</label>
+          <label><input type="radio" name="mode" value="run">Run screen</label>
+        </fieldset>
+        <div id="menu">
+          <fieldset class="keypad">
+            <legend>Menu navigation</legend>
+            <button type="button" data-key="0" aria-keyshortcuts="ArrowUp">UP
+              <kbd aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 14V2m-5 5 5-5 5 5"/></svg></kbd>
+            </button>
+            <button type="button" data-key="2" aria-keyshortcuts="Enter">START <kbd aria-hidden="true">Enter</kbd></button>
+            <button type="button" data-key="1" aria-keyshortcuts="ArrowDown">DOWN
+              <kbd aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></kbd>
+            </button>
+            <button type="button" data-key="3" aria-keyshortcuts="Escape">BACK <kbd aria-hidden="true">Esc</kbd></button>
+          </fieldset>
+          <div class="row">
+            <label for="library">Sample</label>
+            <select id="library" name="library">
+              <option value="saved">Saved items</option>
+              <option value="empty">Empty lists</option>
+            </select>
+          </div>
+          <button type="button" id="reset">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3.5 7A7 7 0 1 1 4 14"/></svg>
+            Reset demo
+          </button>
+        </div>
+        <div id="face" hidden>
+          <div class="row"><span id="accent">Accent</span>
+            <fieldset class="palette" aria-labelledby="accent">
+              <label style="--ink:#aaff00"><input type="radio" name="theme" value="0" aria-label="Citrus" checked></label>
+              <label style="--ink:#55ffff"><input type="radio" name="theme" value="1" aria-label="Ice"></label>
+              <label style="--ink:#ffaa55"><input type="radio" name="theme" value="2" aria-label="Ember"></label>
+              <label style="--ink:#fff"><input type="radio" name="theme" value="3" aria-label="White"></label>
+            </fieldset>
+          </div>
+          <div class="row"><span id="clock">Clock</span>
+            <fieldset class="switch" aria-labelledby="clock">
+              <label><input type="radio" name="format" value="12">12 h</label>
+              <label><input type="radio" name="format" value="24" checked>24 h</label>
+            </fieldset>
+          </div>
+          <div class="row"><label for="scene">Sample</label>
+            <select id="scene" name="scene">
+              <option value="trail">Morning walk</option>
+              <option value="goal">Goal reached</option>
+              <option value="low">Low battery</option>
+              <option value="off">Off wrist</option>
+              <option value="now">Local time</option>
+            </select>
+          </div>
+          <div class="slider">
+            <label for="steps">Daily steps <output id="amount" for="steps"></output></label>
+            <input id="steps" type="range" min="0" max="15000" step="10" value="8240">
+          </div>
+        </div>
+        <div id="run" hidden>
+          <div class="row"><span id="distance">Units</span>
+            <fieldset class="switch" aria-labelledby="distance">
+              <label><input type="radio" name="units" value="mi">Miles</label>
+              <label><input type="radio" name="units" value="km" checked>Km</label>
+            </fieldset>
+          </div>
+          <div class="row"><label for="session">Sample</label>
+            <select id="session" name="session">
+              <option value="steady">Steady run</option>
+              <option value="fast">Fast interval</option>
+              <option value="stop">Stopped</option>
+              <option value="start">Before GPS fix</option>
+            </select>
+          </div>
+          <div class="slider">
+            <label for="speed">Current pace <output id="pace" for="speed"></output></label>
+            <input id="speed" type="range" min="150" max="720" value="308">
+          </div>
+        </div>
+      </form>
+      <footer>
+        <p id="explanation" role="status"></p>
+        <p id="scope">Garmin asks before opening a workout or course on the watch. This demo uses sample data and sends nothing to your watch.</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application entry="RidgeHubApp" id="ae1c82f8b67b4bfa85ed977904689ed1"
+        launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" name="@Strings.AppName" type="watch-app">
+        <iq:products><iq:product id="fr245m"/></iq:products>
+        <iq:permissions><iq:uses-permission id="PersistedContent"/></iq:permissions>
+        <iq:languages><iq:language>eng</iq:language></iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
