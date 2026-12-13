@@ -4,6 +4,8 @@
 
 Record a walk or run on Android or a Garmin Forerunner 245 Music. Log strength sessions and review your progress on the phone, without a Ridge account.
 
+[Apache 2.0 for original source code](#license) · Original artwork and branding reserved.
+
 **Start with the [watch preview](#try-the-watch-without-a-watch).** It runs locally with simulated data. The Android and Connect IQ apps are available here as source. Build and sign them before installing on a device.
 
 [Android guide](android/README.md) · [Watch recording and sync](track/README.md) · [First walk checklist](docs/Ridge-start.md)
@@ -64,3 +66,11 @@ After both builds, run `.\tools\package-ridge.ps1` to bundle the apps and first 
 Ridge stores training history in private app storage. Clearing app data or uninstalling removes that history. Outdoor recording uses location. Health Connect and Garmin pairing are optional. Check the [Android guide](android/README.md) for route retention and recovery after an interruption.
 
 [Report an issue](https://github.com/odnarb/ridge/issues/new) with the device model, recording mode and steps to reproduce it. For a sync issue, mention when the connection dropped and what appeared after reconnecting. Leave out GPS tracks, personal health records, backups and signing keys.
+
+## License
+
+Ridge’s original source code, including the Android app, Connect IQ apps, browser preview, tests and build tools, is licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`).
+
+**Creative assets.** All rights reserved in the project’s original artwork, illustrations, icons, logos and branding. These materials are outside the Apache license, including when embedded in source files. If you redistribute a fork, replace them with your own assets or obtain separate permission unless another right or license already permits your use.
+
+**Third-party materials.** Third-party code, fonts, data and other assets retain their respective licenses and attribution requirements. See the font licenses for [Barlow Condensed](android/app/src/main/assets/OFL-barlowcondensed.txt) and [DM Sans](android/app/src/main/assets/OFL-dmsans.txt).
