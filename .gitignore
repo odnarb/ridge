@@ -29,3 +29,9 @@ firmware/
 *.p12
 *.log
 /Ridge.html
+
+# Private recovery files and signing material
+*.keystore
+*.jks
+*.pfx
+*.enc

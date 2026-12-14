@@ -8,7 +8,7 @@ Record a walk or run on Android or a Garmin Forerunner 245 Music. Log strength s
 
 **Start with the [watch preview](#try-the-watch-without-a-watch).** It runs locally with simulated data. The Android and Connect IQ apps are available here as source. Build and sign them before installing on a device.
 
-[Android guide](android/README.md) · [Watch recording and sync](track/README.md) · [First walk checklist](docs/Ridge-start.md)
+[Android guide](android/README.md) · [Watch recording and sync](track/README.md) · [First walk checklist](docs/Ridge-start.md) · [Roadmap](ROADMAP.md)
 
 ## Try the watch without a watch
 
@@ -60,6 +60,12 @@ Run the commands for your target in PowerShell from the repository root.
 ```
 
 After both builds, run `.\tools\package-ridge.ps1` to bundle the apps and first walk guide into `bin/Ridge-Test-Kit.zip`. The optional watch face, menu and running data field use `.\tools\build.ps1`.
+
+### Inspect an activity file locally
+
+With Python 3, run `python tools/fit_layout.py path/to/activity.fit` to check a single FIT file and print message numbers, counts and field IDs. The tool skips field values and checks the file CRC. It does not import the activity. Keep real files and device exports private.
+
+Run `python -B tools/test_fit_layout.py` to test the inspector with synthetic data.
 
 ## Data and feedback
 
